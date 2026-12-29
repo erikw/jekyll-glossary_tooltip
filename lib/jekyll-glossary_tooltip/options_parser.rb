@@ -10,6 +10,7 @@ module Jekyll
       ARGS_PATTERN = %r{\s*([\p{L}_][-\p{L}_]*):\s*([\p{L}_][^,\n\r]*)}
       ARGS_ALLOWED = %w[
         display
+        glossary
       ].freeze
 
       class << self

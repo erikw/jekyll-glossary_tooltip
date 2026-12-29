@@ -115,6 +115,29 @@ readers still get the term's original context.
 > A term name can not contain a `,`, as this is the argument separator character.
 
 
+## Using multiple glossaries
+If a term has different meanings across your site, add another file in `_data` using the same
+format as `glossary.yml`. For example, `_data/music.yml` could define `key` as a musical key,
+while `_data/glossary.yml` defines it as a key on a keyboard.
+
+Use the data file name without its extension in the page's front matter. A `glossary` argument
+on a single tag overrides that choice for that tag alone.
+
+```markdown
+---
+glossary: music
+---
+
+This piece is in the {% glossary key %} of C major.
+Press the white {% glossary key, glossary: glossary, display: keys %} to play the scale.
+```
+
+Here the first tag uses `music.yml` and the second uses `glossary.yml`. Later tags on the page
+still use `music.yml` unless they specify another glossary. With neither option set, the plugin
+uses `_data/glossary.yml`. Each tag searches only its selected file, so a missing file or term
+still raises a build error.
+
+
 ## CSS Style Override
 The plugin automatically injects its bundled tooltip CSS as a `<style>` block into every rendered HTML page, so no manual CSS setup is required.
 

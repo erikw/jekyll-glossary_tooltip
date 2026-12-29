@@ -37,6 +37,12 @@ RSpec.describe Jekyll::GlossaryTooltip::OptionsParser do
     end
   end
 
+  it "accepts a glossary name alongside a display name" do
+    expect(P.parse("a_term, display: FancyName, glossary: my-terms")).to eq(
+      term_query: "a_term", display: "FancyName", glossary: "my-terms"
+    )
+  end
+
   context "when providing valid term name and invalid arg" do
     it "parsing raises error" do
       expect { P.parse("a_term, unknownArg: what") }.to raise_error(E::OptionsUnknownTagArgument)

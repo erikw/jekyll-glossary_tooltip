@@ -45,7 +45,7 @@ module Jekyll
       end
 
       def glossary(context)
-        name = @opts[:glossary] || context.registers[:page]&.[]("glossary") || "glossary"
+        name = (@opts[:glossary] || context.registers[:page]&.[]("glossary") || "glossary").to_s
         context.registers[:site].data[name] || raise(Errors::NoGlossaryFile, name)
       end
 

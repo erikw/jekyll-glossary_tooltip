@@ -81,6 +81,13 @@ RSpec.describe Jekyll::GlossaryTooltip::Tag do
       expect(tag.render!({}, registers: { site: site })).to include('href="https://example.org/alternate"')
     end
 
+    it "normalizes a numeric page glossary key" do
+      site.data["123"] = site.data.fetch("alternate")
+      tag = Liquid::Template.parse("{% glossary term_with_url %}")
+      context = { site: site, page: { "glossary" => 123 } }
+      expect(tag.render!({}, registers: context)).to include("An alternate definition")
+    end
+
     it "looks up a digit-leading glossary key" do
       site.data["3d"] = site.data.fetch("alternate")
       tag = Liquid::Template.parse("{% glossary term_with_url, glossary: 3d %}")

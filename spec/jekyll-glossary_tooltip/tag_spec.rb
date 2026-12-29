@@ -81,6 +81,17 @@ RSpec.describe Jekyll::GlossaryTooltip::Tag do
       expect(tag.render!({}, registers: { site: site })).to include('href="https://example.org/alternate"')
     end
 
+    it "looks up a digit-leading glossary key" do
+      site.data["3d"] = site.data.fetch("alternate")
+      tag = Liquid::Template.parse("{% glossary term_with_url, glossary: 3d %}")
+      expect(tag.render!({}, registers: { site: site })).to include("An alternate definition")
+    end
+
+    it "ignores space between the selected glossary and the next comma" do
+      tag = Liquid::Template.parse("{% glossary term_with_url, glossary: alternate , display: original %}")
+      expect(tag.render!({}, registers: { site: site })).to include("An alternate definition")
+    end
+
     it "reports the missing glossary by name" do
       tag = Liquid::Template.parse("{% glossary term_with_url, glossary: missing %}")
       expect { tag.render!({}, registers: { site: site }) }.to raise_error(E::NoGlossaryFile, /data\.missing/)

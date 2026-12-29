@@ -43,6 +43,16 @@ RSpec.describe Jekyll::GlossaryTooltip::OptionsParser do
     )
   end
 
+  it "accepts digit-leading glossary names and trims separator whitespace" do
+    expect(P.parse("a_term, glossary: 3d , display: original")).to eq(
+      term_query: "a_term", display: "original", glossary: "3d"
+    )
+  end
+
+  it "rejects a blank glossary name" do
+    expect { P.parse("a_term, glossary:   , display: original") }.to raise_error(E::OptionsBadTagArgumentFormat)
+  end
+
   context "when providing valid term name and invalid arg" do
     it "parsing raises error" do
       expect { P.parse("a_term, unknownArg: what") }.to raise_error(E::OptionsUnknownTagArgument)

@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+* Select a glossary for a page with the `glossary` front matter key, or override it for a single `{% glossary key, glossary: name %}` tag. Pages without a selection still use `_data/glossary.yml`. [#21](https://github.com/erikw/jekyll-glossary_tooltip/issues/21)
+
 ## [3.0.0] - 2026-05-29
 
 ### Added

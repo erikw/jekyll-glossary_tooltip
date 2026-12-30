@@ -4,7 +4,7 @@ on:
   push:
     tags: v[0-9]+.[0-9]+.[0-9]+
 env:
-  RUBY_VER: 3.0.1
+  RUBY_VER: 3.3
 jobs:
   test:
     runs-on: ubuntu-latest

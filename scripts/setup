@@ -3,9 +3,9 @@ set -euo pipefail
 IFS=$'\n\t'
 set -vx
 
-rvm install ruby-$(cat .ruby-version)
-gem install bundler -v 2.2.18
-bundle install
+mise install
+mise exec -- gem install bundler -v 2.4.22
+mise exec -- bundle install
 
 
 # Qlty CLI tool. Ref: https://docs.qlty.sh/cli/quickstart

@@ -18,7 +18,7 @@ jobs:
 
     strategy:
       matrix:
-        ruby: [2.7.0, 3.0.1]
+        ruby: ['2.7', '3.0']
         gemfile:
           - gemfiles/jekyll_3.7.x.gemfile
           - gemfiles/jekyll_4.x.x.gemfile
@@ -44,6 +44,7 @@ jobs:
         run: bundle exec rake rubocop
 
       - name: Publish code coverage to qlty
+        if: github.event_name != 'pull_request' || (github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.user.login != 'dependabot[bot]')
         uses: qltysh/qlty-action/coverage@v2
         with:
           oidc: true

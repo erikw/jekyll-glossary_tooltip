@@ -12,7 +12,9 @@ module Jekyll
       class MultipleTermEntries < StandardError
         def initialize(term_name); super("The term '#{term_name}' was defined multiple times in the glossary") end
       end
-      class NoGlossaryFile < StandardError; def initialize; super("No data.glossary found") end end
+      class NoGlossaryFile < StandardError
+        def initialize(name = "glossary"); super("No data.#{name} found") end
+      end
       class OptionsNoTermNameInTag < StandardError
         def initialize; super("No term name argument for the glossary tag supplied") end
       end

@@ -14,7 +14,7 @@ module Jekyll
       end
 
       def render(context)
-        entry = lookup_entry(context.registers[:site], @opts[:term_query])
+        entry = lookup_entry(glossary(context), @opts[:term_query])
         display = @opts[:display] || @opts[:term_query]
         html = <<~HTML
           <span class="jekyll-glossary">
@@ -44,19 +44,21 @@ module Jekyll
         "<br><a class=\"jekyll-glossary-source-link\" href=\"#{url}\" target=\"_blank\"></a>"
       end
 
-      def lookup_entry(site, term_name)
-        entry = read_term_entry_from_config(site, term_name)
+      def glossary(context)
+        name = (@opts[:glossary] || context.registers[:page]&.[]("glossary") || "glossary").to_s
+        context.registers[:site].data[name] || raise(Errors::NoGlossaryFile, name)
+      end
+
+      def lookup_entry(glossary, term_name)
+        entry = read_term_entry_from_config(glossary, term_name)
         raise Errors::MissingTermDefinition, term_name unless entry["definition"]
 
         entry["url"] = nil unless entry.key?("url")
         entry
       end
 
-      # Retrieve a term from the glossary via the site.
-      def read_term_entry_from_config(site, term_name)
-        raise Errors::NoGlossaryFile unless site.data["glossary"]
-
-        entries = site.data["glossary"].select do |entry|
+      def read_term_entry_from_config(glossary, term_name)
+        entries = glossary.select do |entry|
           entry.key?("term") and term_name.casecmp(entry["term"]).zero?
         end
 
